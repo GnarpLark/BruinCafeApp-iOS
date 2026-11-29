@@ -11,6 +11,8 @@ struct LocationView: View {
     @Environment(CafeStore.self) private var store
     @Environment(\.dismiss) var dismiss
     
+    @State private var isNavigating: Bool = false
+    
     var body: some View {
         VStack(spacing: 25) {
             // Header Logo
@@ -35,8 +37,8 @@ struct LocationView: View {
                     print("Selected Location: \(store.selectedLocation?.displayName ?? "None")")
                     
                     if wasLocationNil {
-                        print("Navigating to HomeView")
-                        NavigationLink(destination: HomeView()) {}
+                        print("Triggering navigation to HomeView")
+                        isNavigating = true
                     } else {
                         print("Dismissing")
                         dismiss()
@@ -78,6 +80,9 @@ struct LocationView: View {
         .padding(.horizontal)
         .background(Color("AppBackground").ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $isNavigating) {
+            HomeView()
+        }
     }
 }
 

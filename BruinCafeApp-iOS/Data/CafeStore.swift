@@ -23,8 +23,11 @@ class CafeStore {
         specialItems: []
     )
     
-    public var rewardPunches: Int
     public var inventory: [InventoryRow] = []
+    
+    // Retrieved from persistant storage
+    public var rewardPunches: Int
+    public var completedOrders: [PastOrder]
     
     public var selectedLocation: CafeLocation? = nil
     public var cart: [MenuItem: Int] = [:]
@@ -37,6 +40,7 @@ class CafeStore {
     public init() {
         // Will fetch `rewardPunches` from persistant storage
         self.rewardPunches = 0
+        self.completedOrders = []
     }
     
     @MainActor

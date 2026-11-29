@@ -64,7 +64,8 @@ struct MealPeriodDef: Identifiable, Codable {
 }
 
 struct MenuItem: Identifiable, Codable, Hashable {
-    let id: String
+    let id = UUID()
+    let itemId: String
     let locationId: String
     let mealPeriod: String // "breakfast", "lunch", "cafe", or "holiday"
     let name: String
@@ -77,7 +78,7 @@ struct MenuItem: Identifiable, Codable, Hashable {
     let sortOrder: Int
     
     enum CodingKeys: String, CodingKey {
-        case id
+        case itemId = "id"
         case locationId = "location_id"
         case mealPeriod = "meal_period"
         case name
@@ -100,7 +101,7 @@ struct MenuItem: Identifiable, Codable, Hashable {
 }
 
 struct DayMenu: Identifiable, Codable {
-    let id: String = UUID().uuidString
+    let id = UUID()
     let dayOfWeek: String
     let date: String // "YYYY-MM-DD"
     let isClosed: Bool
@@ -142,6 +143,16 @@ struct CartLine: Identifiable, Codable {
     var id = UUID()
     let item: MenuItem
     var quantity: Int
+}
+
+struct PastOrder: Identifiable, Hashable, Codable {
+    let id: String
+    let orderNumber: Int
+    let location: String
+    let date: String
+    let itemsSummary: String
+    let totalAmont: String
+    let itemToReorder: MenuItem
 }
 
 // MARK: - API Mapping Models
@@ -186,7 +197,8 @@ struct SpecialItem: Identifiable, Codable {
     }
 }
 
-struct InventoryRow: Codable {
+struct InventoryRow: Codable, Identifiable {
+    let id = UUID()
     let itemId: String
     let quantityOnHand: Int
     let lowStockThreshold: Int

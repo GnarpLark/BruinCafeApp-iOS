@@ -50,8 +50,16 @@ struct HomeView: View {
                         .cornerRadius(6)
                 }
                 
-                /*// Cart button displaying badge count
-                 NavigationLink(destination)*/
+                // Cart button displaying badge count
+                NavigationLink(destination: CartView()) {
+                    Text("Cart \(store.cart.values.reduce(0, +))")
+                        .font(.headline)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Color("BrandRed"))
+                        .foregroundColor(.white)
+                        .cornerRadius(6)
+                }
             }
             .padding(.horizontal)
             .sheet(isPresented: $showingLocationSheet) {
