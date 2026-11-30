@@ -85,6 +85,35 @@ class CafeStore {
         
         self.isLoading = false
     }
+    
+    func addToCart(cartItem: MenuItem) {
+        if let index = self.inventory.firstIndex(where: { $0.itemId == cartItem.itemId }) {
+            if self.inventory[index].quantityOnHand > 0 {
+                self.inventory[index].quantityOnHand -= 1
+                self.cart[cartItem, default: 0] += 1
+            }
+        }
+    }
+    
+    func removeFromCount(cartItem: MenuItem) {
+        if let index = self.inventory.firstIndex(where: { $0.itemId == cartItem.itemId }) {
+            self.inventory[index].quantityOnHand += 1
+            
+            if let currentQty = self.cart[cartItem], currentQty > 1 {
+                self.cart[cartItem] = currentQty - 1
+            } else {
+                self.cart.removeValue(forKey: cartItem)
+            }
+        }
+    }
+    
+    func getCurrentMenuRow(for time: Date) -> MenuRow {
+        for menuRow in self.staticValues.menuRows {
+            return self.staticValues.menuRows[0]
+        }
+        
+        return self.staticValues.menuRows[0]
+    }
 }
 
 /*@Observable

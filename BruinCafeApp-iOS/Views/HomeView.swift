@@ -15,7 +15,8 @@ struct HomeView: View {
     
     var body: some View {
         VStack(spacing: 15) {
-            HStack {
+            HeaderBar(showLogo: true, showStaffLogin: true, cartButtonDisabled: false)
+            /*HStack {
                 Image("BruinCafeLogo")
                     .resizable()
                     .scaledToFit()
@@ -64,7 +65,7 @@ struct HomeView: View {
             .padding(.horizontal)
             .sheet(isPresented: $showingLocationSheet) {
                 LocationView()
-            }
+            }*/
             
             // Active Location Display
             Text("Active Location: \(store.selectedLocation?.displayName ?? "[ERROR]")")

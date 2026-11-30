@@ -7,44 +7,99 @@
 
 import SwiftUI
 
-/*struct HeaderBar: View {
+struct HeaderBar: View {
     @Environment(CafeStore.self) private var store
-    @Binding private var isShowingLocationSheet: Bool
+    @State private var showingLocationSheet: Bool = false
     
-    init(isShowingLocationSheet: Binding<Bool>) {
-        self._isShowingLocationSheet = isShowingLocationSheet
+    @State public var showLogo: Bool
+    @State public var showStaffLogin: Bool
+    @State public var cartButtonDisabled: Bool
+    
+    init(showLogo: Bool?, showStaffLogin: Bool?, cartButtonDisabled: Bool?) {
+        self.showLogo = showLogo ?? true
+        self.showStaffLogin = showStaffLogin ?? false
+        self.cartButtonDisabled = cartButtonDisabled ?? true
     }
     
     var body: some View {
         HStack {
-            Button(action: { isShowingLocationSheet = true }) {
+            if showLogo {
+                Image("BruinCafeLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 38)
+                    .padding(.horizontal, 4)
+                    .padding(.vertical, 4)
+                
+                Spacer()
+            }
+            
+            Button(action: { showingLocationSheet = true }) {
                 Text("Location")
                     .font(.headline)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 11)
                     .background(.gray)
                     .foregroundColor(.white)
-                    .cornerRadius(8)
+                    .cornerRadius(6)
             }
+            
             
             Spacer()
             
-            Text("Cart (\(store.cart.values.reduce(0, +))")
-                .font(.headline)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(Color("BrandOrange"))
-                .foregroundColor(.white)
-                .cornerRadius(8)
+            if showStaffLogin == true {
+                //NavigationLink(destination: StaffLoginView()) {
+                    Text("Staff Login")
+                        .font(.caption)
+                        .bold()
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 11)
+                        .background(Color("BrandBlue"))
+                        .foregroundColor(.white)
+                        .cornerRadius(6)
+                //}
+            }
+            /*// Staff Login Portal Button -> Navigates to StaffLoginView
+             NavigationLink(destination: StaffLoginView(globalStock: $globalStock, selectedLocation: $selectedLocation)) {
+             Text("Staff Login")
+             .font(.caption)
+             .bold()
+             .padding(.horizontal, 10)
+             .padding(.vertical, 11)
+             .background(Color("BrandBlue"))
+             .foregroundColor(.white)
+             .cornerRadius(6)
+             }
+             }*/
+            
+            if !cartButtonDisabled {
+                NavigationLink(destination: CartView()) {
+                    Text("Cart (\(store.cart.values.reduce(0, +)))")
+                        .font(.headline)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Color("BrandRed"))
+                        .foregroundColor(.white)
+                        .cornerRadius(6)
+                }
+            } else {
+                Text("Cart (\(store.cart.values.reduce(0, +)))")
+                    .font(.headline)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(Color("BrandOrange"))
+                    .foregroundColor(.white)
+                    .cornerRadius(6)
+            }
         }
         .padding(.horizontal)
-        .sheet(isPresented: $isShowingLocationSheet) {
+        .sheet(isPresented: $showingLocationSheet) {
             LocationView()
         }
     }
 }
 
-#Preview {
-    HeaderBar(false)
-}
-*/
+/*#Preview {
+    HeaderBar(showStaffLogin: false, )
+}*/
+

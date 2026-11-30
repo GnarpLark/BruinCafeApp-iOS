@@ -28,7 +28,7 @@ struct CartView: View {
                 
                 Spacer()
                 
-                Text("Cart (\(store.cart.values.reduce(0, +))")
+                Text("Cart (\(store.cart.values.reduce(0, +)))")
                     .font(.headline)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
@@ -47,10 +47,17 @@ struct CartView: View {
                 .foregroundColor(Color("BrandBlue"))
                 .padding(.top, 5)
             
-            Text("Order Summary - \(store.selectedLocation)")
-                .font(.title3)
-                .fontWeight(.semibold)
-                .foregroundColor(.secondary)
+            if let unwrappedLocationName = store.selectedLocation?.displayName as? String {
+                Text("Order Summary - \(unwrappedLocationName)")
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.secondary)
+            } else {
+                Text("Order Summary - NO LOCATION SELECTED")
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.secondary)
+            }
             
             Text("⚠️ Note: Changing your location will empty your cart.")
                 .font(.caption)
@@ -69,8 +76,16 @@ struct CartView: View {
                 ScrollView {
                     VStack(spacing: 10) {
                         ForEach(Array(store.cart.keys), id: \.id) { item in
+                            CartItemCard(
+                                item: item,
+                                quantity: store.cart[item] ?? 0,
+                                onAdd: { store.addToCart(cartItem: item) },
+                                onRemove: { store.removeFromCount(cartItem: item) }
+                            )
+                        }
+                        /*ForEach(Array(store.cart.keys), id: \.id) { item in
                             let currentQty: Int = store.cart[item] ?? 0
-                            var invIndex: Int
+                            var invIndex: Int = -1
                             var availableStock: Int = 0 // Default value
                             
                             ForEach(store.inventory.indices, id: \.self) { index in
@@ -107,7 +122,7 @@ struct CartView: View {
                                     }
                                 }
                             )
-                        }
+                        }*/
                     }
                     .padding(.horizontal)
                 }

@@ -148,7 +148,7 @@ struct CartLine: Identifiable, Codable {
 struct PastOrder: Identifiable, Hashable, Codable {
     let id: String
     let orderNumber: Int
-    let location: String
+    let locationId: String
     let date: String
     let itemsSummary: String
     let totalAmont: String
@@ -200,7 +200,7 @@ struct SpecialItem: Identifiable, Codable {
 struct InventoryRow: Codable, Identifiable {
     let id = UUID()
     let itemId: String
-    let quantityOnHand: Int
+    var quantityOnHand: Int
     let lowStockThreshold: Int
     
     enum CodingKeys: String, CodingKey {

@@ -8,9 +8,7 @@
 import SwiftUI
 
 struct CartItemCard: View {
-    let name: String
-    let description: String
-    let price: String
+    let item: MenuItem
     let quantity: Int
     let onAdd: () -> Void
     var onRemove: () -> Void = {}
@@ -28,15 +26,21 @@ struct CartItemCard: View {
             .cornerRadius(8)
             
             VStack(alignment: .leading, spacing: 4) {
-                Text(name)
+                Text(item.name)
                     .font(.headline)
                     .foregroundColor(Color("BrandBlue"))
                 
-                Text(description)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                if let unwrappedDescription = item.description as? String {
+                    Text(unwrappedDescription)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                } else {
+                    Text("No description provided.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
                 
-                Text(price)
+                Text("No price included.")
                     .font(.subheadline)
                     .bold()
                     .foregroundColor(Color("BrandBlue"))
@@ -77,7 +81,8 @@ struct CartItemCard: View {
         .cornerRadius(12)
     }
 }
-
+/*
 #Preview {
     CartItemCard(name: "Pepperoni Roll", description: "Fresh backed roll", price: "$4.00", quantity: 5, onAdd: {}, onRemove: {})
 }
+*/
