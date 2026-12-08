@@ -34,19 +34,6 @@ struct HeaderBar: View {
                 Spacer()
             }
             
-            Button(action: { showingLocationSheet = true }) {
-                Text("Location")
-                    .font(.headline)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 11)
-                    .background(.gray)
-                    .foregroundColor(.white)
-                    .cornerRadius(6)
-            }
-            
-            
-            Spacer()
-            
             if showStaffLogin == true {
                 //NavigationLink(destination: StaffLoginView()) {
                     Text("Staff Login")
@@ -59,6 +46,18 @@ struct HeaderBar: View {
                         .cornerRadius(6)
                 //}
             }
+            
+            Button(action: { showingLocationSheet = true }) {
+                Text("Location")
+                    .font(.caption)
+                    .bold()
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 11)
+                    .background(.gray)
+                    .foregroundColor(.white)
+                    .cornerRadius(6)
+            }
+            
             /*// Staff Login Portal Button -> Navigates to StaffLoginView
              NavigationLink(destination: StaffLoginView(globalStock: $globalStock, selectedLocation: $selectedLocation)) {
              Text("Staff Login")

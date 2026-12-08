@@ -27,22 +27,14 @@ struct LocationView: View {
                 .fontWeight(.bold)
                 .foregroundColor(Color(white: 0.2))
             
-            ForEach(store.staticValues.locations) { location in
+            ForEach(store.locations) { location in
                 Button(action: {
-                    let wasLocationNil = store.selectedLocation == nil
-                    
                     store.selectedLocation = location
                     store.cart.removeAll() // GUARANTEED CART CLEARING
                         
-                    print("Selected Location: \(store.selectedLocation?.displayName ?? "None")")
-                    
-                    if wasLocationNil {
-                        print("Triggering navigation to HomeView")
-                        isNavigating = true
-                    } else {
-                        print("Dismissing")
-                        dismiss()
-                    }
+                    print("Selected Location: \(store.selectedLocation.displayName)")
+                    print("Triggering navigation to HomeView")
+                    isNavigating = true
                 }) {
                     VStack(spacing: 6) {
                         Text(location.displayName)
@@ -56,7 +48,7 @@ struct LocationView: View {
                     .cornerRadius(12)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color("BrandBlue"), lineWidth: store.selectedLocation?.id == location.id ? 2 : 0)
+                            .stroke(Color("BrandBlue"), lineWidth: store.selectedLocation.id == location.id ? 2 : 0)
                     )
                 }
             }

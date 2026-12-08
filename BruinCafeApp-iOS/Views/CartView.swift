@@ -10,10 +10,12 @@ import SwiftUI
 struct CartView: View {
     @Environment(CafeStore.self) private var store: CafeStore
     @State private var showingLocationSheet: Bool = false
-    @State private var storage: PersistantStore = PersistantStore()
+    //@State private var storage: PersistantStore = PersistantStore()
     
     var body: some View {
         VStack(spacing: 15) {
+            MinimalHeaderBar(cartButtonDisabled: true)
+            /*
             // Header Bar & Location Button
             HStack {
                 Button(action: { showingLocationSheet = true }) {
@@ -39,7 +41,7 @@ struct CartView: View {
             .padding(.horizontal)
             .sheet(isPresented: $showingLocationSheet) {
                 LocationView()
-            }
+            }*/
             
             Text("Your Cart")
                 .font(.largeTitle)
@@ -47,7 +49,7 @@ struct CartView: View {
                 .foregroundColor(Color("BrandBlue"))
                 .padding(.top, 5)
             
-            if let unwrappedLocationName = store.selectedLocation?.displayName as? String {
+            if let unwrappedLocationName = store.selectedLocation.displayName as? String {
                 Text("Order Summary - \(unwrappedLocationName)")
                     .font(.title3)
                     .fontWeight(.semibold)

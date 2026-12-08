@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CartItemCard: View {
-    let item: MenuItem
+    let item: Item
     let quantity: Int
     let onAdd: () -> Void
     var onRemove: () -> Void = {}

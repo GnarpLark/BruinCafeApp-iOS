@@ -16,64 +16,16 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 15) {
             HeaderBar(showLogo: true, showStaffLogin: true, cartButtonDisabled: false)
-            /*HStack {
-                Image("BruinCafeLogo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 38)
-                    .padding(.horizontal, 4)
-                    .padding(.vertical, 4)
-                
-                Spacer()
-                
-                /*// Staff Login Portal Button -> Navigates to StaffLoginView
-                 NavigationLink(destination: StaffLoginView(globalStock: $globalStock, selectedLocation: $selectedLocation)) {
-                 Text("Staff Login")
-                 .font(.caption)
-                 .bold()
-                 .padding(.horizontal, 10)
-                 .padding(.vertical, 11)
-                 .background(Color("BrandBlue"))
-                 .foregroundColor(.white)
-                 .cornerRadius(6)
-                 }
-                 }*/
-                
-                // Location Selector
-                Button(action: { showingLocationSheet = true }) {
-                    Text("Location")
-                        .font(.caption)
-                        .bold()
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 11)
-                        .background(Color.gray)
-                        .foregroundColor(Color(.white))
-                        .cornerRadius(6)
-                }
-                
-                // Cart button displaying badge count
-                NavigationLink(destination: CartView()) {
-                    Text("Cart \(store.cart.values.reduce(0, +))")
-                        .font(.headline)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(Color("BrandRed"))
-                        .foregroundColor(.white)
-                        .cornerRadius(6)
-                }
-            }
-            .padding(.horizontal)
-            .sheet(isPresented: $showingLocationSheet) {
-                LocationView()
-            }*/
             
             // Active Location Display
-            Text("Active Location: \(store.selectedLocation?.displayName ?? "[ERROR]")")
+            Text("Active Location: \(store.selectedLocation.displayName)")
                 .font(.subheadline)
                 .bold()
                 .foregroundColor(.secondary)
             
-            VStack( alignment: .leading, spacing: 8) {
+            // MARK: - Rewards Progress Card
+            // Counts 1 punch per purchase
+            VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text("Rewards")
                         .font(.title2)
@@ -97,7 +49,7 @@ struct HomeView: View {
                 
                 HStack {
                     Text("\(store.rewardPunches) / 10 Progression")
-                        .font(.title)
+                        .font(.title3)
                         .bold()
                         .foregroundColor(store.rewardPunches >= 10 ? Color("BrandGreen") : Color("BrandBlue"))
                     
@@ -140,7 +92,7 @@ struct HomeView: View {
             .cornerRadius(12)
             .padding(.horizontal)
             
-            /*NavigationLink(destination: LunchView()) {
+            /*NavigationLink(destination: MealView(dailyMenu: store.getDailyMenu(for: store.selectedLocation, at: Date()))) {
                 VStack(spacing: 4) {
                     Text("Breakfast/Lunch")
                         .font(.title2)
@@ -156,7 +108,7 @@ struct HomeView: View {
             }
             .padding(.horizontal)*/
             
-            /*NavigationLink(destination: HolidayView()) {
+            NavigationLink(destination: HolidayView()) {
                 Text("Holiday Specials")
                     .font(.title2)
                     .bold()
@@ -166,9 +118,9 @@ struct HomeView: View {
                     .background(Color("CardBackground"))
                     .cornerRadius(12)
             }
-            .padding(.horizontal)*/
+            .padding(.horizontal)
             
-            /*NavigationLink(desination: MenuView()) {
+            NavigationLink(destination: InventoryMenuView()) {
                 Text("Cafe Items")
                     .font(.title2)
                     .bold()
@@ -178,12 +130,13 @@ struct HomeView: View {
                     .background(Color("CardBackground"))
                     .cornerRadius(12)
             }
-            .padding(.horizontal)*/
+            .padding(.horizontal)
             
             Spacer()
             
-            // Universal Botton Navigation Bar
-            HStack(spacing: 8) {
+            // MARK: - Universal Button Navigation Bar
+            BottomNavBar(showingNewsAlert: $showingNewsAlert)
+            /*HStack(spacing: 8) {
                 Button(action: {}) {
                     Text("Home")
                         .font(.system(size: 13, weight: .bold))
@@ -218,7 +171,7 @@ struct HomeView: View {
                 .background(Color.gray)*/
             }
             .padding(.horizontal, 10)
-            .padding(.bottom, 5)
+            .padding(.bottom, 5)*/
         }
         .background(Color("AppBackground").ignoresSafeArea())
         .navigationBarHidden(true)

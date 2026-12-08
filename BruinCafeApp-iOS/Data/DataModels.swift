@@ -7,67 +7,40 @@
 
 import Foundation
 
-// MARK: - Enums
+// MARK :- Database Mapping
 
-enum Course: String, Codable, CaseIterable {
-    case appetizer = "appetizer"
-    case entree = "entree"
-    case dessert = "dessert"
-}
-
-enum StockStatus: String {
-    case inStock = "In Stock"
-    case lowStock = "Low Stock"
-    case soldOut = "Sold Out"
-}
-
-// MARK: - Models
-
-struct CafeLocation: Identifiable, Codable {
+struct LocationMapper: Codable {
     let id: String
     let displayName: String
-    let subtitle: String
+    let subtitle: String?
     let sortOrder: Int
     
     enum CodingKeys: String, CodingKey {
-        case id
+        case id = "id"
         case displayName = "display_name"
-        case subtitle
+        case subtitle = "subtitle"
         case sortOrder = "sort_order"
     }
 }
 
-struct MealPeriodDef: Identifiable, Codable {
-    let id: String
+struct MealPeriodMapper: Codable {
+    let name: String
     let label: String
-    let startTime: Date
-    let endTime: Date
+    let startTime: String
+    let endTime: String
     
     enum CodingKeys: String, CodingKey {
-        case id = "name"
-        case label
+        case name = "name"
+        case label = "label"
         case startTime = "start_time"
         case endTime = "end_time"
     }
-    
-    func contains(_ time: Date) -> Bool {
-        // Note: Since `Date` objects contain time and date data,
-        // we have to compare time components or assume the times
-        // are set to be the same day.
-        
-        if startTime <= endTime {
-            return time >= startTime && time < endTime
-        } else {
-            return time >= startTime || time < endTime
-        }
-    }
 }
 
-struct MenuItem: Identifiable, Codable, Hashable {
-    let id = UUID()
-    let itemId: String
+struct MenuItemMapper: Codable {
+    let id: String
     let locationId: String
-    let mealPeriod: String // "breakfast", "lunch", "cafe", or "holiday"
+    let mealPeriod: String
     let name: String
     let description: String?
     let course: String
@@ -78,7 +51,7 @@ struct MenuItem: Identifiable, Codable, Hashable {
     let sortOrder: Int
     
     enum CodingKeys: String, CodingKey {
-        case itemId = "id"
+        case id
         case locationId = "location_id"
         case mealPeriod = "meal_period"
         case name
@@ -90,93 +63,24 @@ struct MenuItem: Identifiable, Codable, Hashable {
         case closedMessage = "closed_message"
         case sortOrder = "sort_order"
     }
-    
-    var categoryLabel: String {
-        if mealPeriod == "cafe" {
-            return "Café"
-        } else {
-            return mealPeriod.capitalized
-        }
-    }
 }
 
-struct DayMenu: Identifiable, Codable {
-    let id = UUID()
-    let dayOfWeek: String
-    let date: String // "YYYY-MM-DD"
-    let isClosed: Bool
-    let closedMessage: String?
-    let items: [MenuItem]
-    
-    enum CodingKeys: String, CodingKey {
-        case dayOfWeek = "day_of_week"
-        case isClosed = "is_closed"
-        case closedMessage = "closed_message"
-        case date, items
-    }
-}
-
-struct InventoryItem: Identifiable, Codable {
-    let id: String
-    let itemName: String
-    let locationId: String
-    var quantityOnHand: Int
+struct InventoryMapper: Codable {
+    let itemId: String
+    let quantityOnHand: Int
     let lowStockThreshold: Int
     
     enum CodingKeys: String, CodingKey {
-        case id = "item_id"
-        case itemName = "item_name"
-        case locationId = "location_id"
+        case itemId = "item_id"
         case quantityOnHand = "quantity_on_hand"
         case lowStockThreshold = "low_stock_threshold"
     }
-    
-    var status: StockStatus {
-        if quantityOnHand <= 0 { return .soldOut }
-        if quantityOnHand <= lowStockThreshold { return .lowStock }
-        return .inStock
-    }
-    
 }
 
-struct CartLine: Identifiable, Codable {
-    var id = UUID()
-    let item: MenuItem
-    var quantity: Int
-}
-
-struct PastOrder: Identifiable, Hashable, Codable {
-    let id: String
-    let orderNumber: Int
-    let locationId: String
-    let date: String
-    let itemsSummary: String
-    let totalAmont: String
-    let itemToReorder: MenuItem
-}
-
-// MARK: - API Mapping Models
-
-struct MenuRow: Codable {
-    let id: String
-    let menuDate: String?
-    let dayOfWeek: String?
-    let isClosed: Bool
-    let closedMessage: String?
-    
-    enum CodingKeys: String, CodingKey {
-        case id
-        case menuDate = "menu_date"
-        case dayOfWeek = "day_of_week"
-        case isClosed = "is_closed"
-        case closedMessage = "closed_message"
-    }
-}
-
-struct SpecialItem: Identifiable, Codable {
+struct SpecialItemMapper: Codable {
     let id: String
     let locationId: String
-    let kind: String // "cafe" | "holiday"
+    let kind: String
     let holidayName: String?
     let name: String
     let description: String
@@ -187,9 +91,13 @@ struct SpecialItem: Identifiable, Codable {
     let sortOrder: Int
     
     enum CodingKeys: String, CodingKey {
-        case id, kind, name, description, course
+        case id
         case locationId = "location_id"
+        case kind
         case holidayName = "holiday_name"
+        case name
+        case description
+        case course
         case madeToOrder = "made_to_order"
         case activeFrom = "active_from"
         case activeUntil = "active_until"
@@ -197,15 +105,49 @@ struct SpecialItem: Identifiable, Codable {
     }
 }
 
-struct InventoryRow: Codable, Identifiable {
-    let id = UUID()
-    let itemId: String
-    var quantityOnHand: Int
-    let lowStockThreshold: Int
+// MARK :- Serialized Objects (from database mapping models)
+
+struct Location: Identifiable {
+    let id: String
+    let displayName: String
+    let subtitle: String
+}
+
+struct MealPeriod: Identifiable {
+    let id: String
+    let label: String
+    let startTime: Date
+    let endTime: Date
+}
+
+struct Item: Identifiable, Hashable {
+    let id: String
+    let location: Location
+    let mealPeriod: MealPeriod
+    let name: String
+    let description: String
+    let course: String
+    let menuDate: Date
+    var quantity: Int
     
-    enum CodingKeys: String, CodingKey {
-        case itemId = "item_id"
-        case quantityOnHand = "quantity_on_hand"
-        case lowStockThreshold = "low_stock_threshold"
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(self.id)
     }
+    
+    static func ==(lhs: Item, rhs: Item) -> Bool {
+        return lhs.id == rhs.id
+    }
+}
+
+struct SpecialItem: Identifiable {
+    let id: String
+    let location: Location
+    let kind: String
+    let holidayName: String
+    let name: String
+    let description: String
+    let course: String
+    let madeToOrder: Bool
+    let activeFrom: Date
+    let activeUntil: Date
 }

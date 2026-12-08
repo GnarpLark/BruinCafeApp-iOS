@@ -87,24 +87,24 @@ actor SupabaseApi {
     
     // MARK: - API Methods
     
-    func fetchLocations() async throws -> [CafeLocation] {
+    func fetchLocations() async throws -> [LocationMapper] {
         return try await performRequest(path: "locations?select*&order=sort_order.asc", method: "GET")
     }
     
-    func fetchMealPeriods() async throws -> [MealPeriodDef] {
+    func fetchMealPeriods() async throws -> [MealPeriodMapper] {
         return try await performRequest(path: "meal_periods?select=*&order=start_time.asc", method: "GET")
     }
     
-    func fetchMenuRows() async throws -> [MenuRow] {
-        return try await performRequest(path: "menu_items?select=*&order=sort_order.asc", method: "GET")
+    func fetchMenuItems() async throws -> [MenuItemMapper] {
+        return try await performRequest(path: "menu_items?select=*sort_order.asc", method: "GET")
     }
     
-    func fetchSpecialItems() async throws -> [SpecialItem] {
-        return try await performRequest(path: "special_items?select=*order=sort_order.asc", method: "GET")
-    }
-    
-    func fetchInventory() async throws -> [InventoryRow] {
+    func fetchInventory() async throws -> [InventoryMapper] {
         return try await performRequest(path: "inventory?select=*", method: "GET")
+    }
+    
+    func fetchSpecialItems() async throws -> [SpecialItemMapper] {
+        return try await performRequest(path: "special_items?select=*order=sort_order.asc", method: "GET")
     }
     
     func upsertInventoryQuantity(itemId: String, quantity: Int) async throws {

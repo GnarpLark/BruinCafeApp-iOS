@@ -7,7 +7,7 @@
 
 import Foundation
 
-final class PersistantStore {
+/*final class PersistantStore {
     private let ordersKey = "local_completed_orders"
     private let punchesKey = "user_rewards_punches"
     
@@ -40,4 +40,4 @@ final class PersistantStore {
         let val = UserDefaults.standard.integer(forKey: punchesKey)
         return val > 0 ? val : 1
     }
-}
+}*/
